@@ -1,0 +1,382 @@
+{
+ "index": "KOSPI200",
+ "rule": "발표 다음 거래일 시가 매수, 적용 전 마지막 거래일 종가 매도, 편입 종목 같은 금액, 헤지 없음",
+ "cost_round_trip_pct": 0.23,
+ "rule_fixed_on": "2026-11-15",
+ "listed_stocks": 118,
+ "used_stocks": 117,
+ "dropped_stocks": {
+  "코드 없음": 0,
+  "날짜 없음": 0,
+  "가격 없음": 0,
+  "과거 종가 없음": 1,
+  "시가·종가 없음": 0
+ },
+ "budget_krw_per_review": 10000000,
+ "stats": {
+  "past": {
+   "reviews": 18,
+   "mean_pct": 4.41,
+   "median_pct": 6.51,
+   "t": 1.76,
+   "wins": 12,
+   "worst_pct": -15.14,
+   "worst_review": "2026-06",
+   "best_pct": 20.55,
+   "best_review": "2021-06"
+  },
+  "past_first_half": {
+   "reviews": 9,
+   "mean_pct": 5.47,
+   "median_pct": 8.25,
+   "t": 1.49,
+   "wins": 6,
+   "worst_pct": -12.2,
+   "worst_review": "2019-06",
+   "best_pct": 20.55,
+   "best_review": "2021-06"
+  },
+  "past_second_half": {
+   "reviews": 9,
+   "mean_pct": 3.35,
+   "median_pct": 2.26,
+   "t": 0.92,
+   "wins": 6,
+   "worst_pct": -15.14,
+   "worst_review": "2026-06",
+   "best_pct": 16.74,
+   "best_review": "2024-06"
+  },
+  "past_without_best3": {
+   "reviews": 15,
+   "mean_pct": 1.53,
+   "median_pct": 2.26,
+   "t": 0.65,
+   "wins": 9,
+   "worst_pct": -15.14,
+   "worst_review": "2026-06",
+   "best_pct": 16.64,
+   "best_review": "2025-12"
+  },
+  "past_without_best_stock": {
+   "reviews": 18,
+   "mean_pct": 0.75,
+   "median_pct": 2.75,
+   "t": 0.35,
+   "wins": 10,
+   "worst_pct": -17.62,
+   "worst_review": "2026-06",
+   "best_pct": 14.22,
+   "best_review": "2024-06"
+  },
+  "past_weakest_5_in_a_row": {
+   "from": "2021-12",
+   "to": "2023-12",
+   "mean_pct": -0.9
+  },
+  "past_index": {
+   "reviews": 18,
+   "mean_pct": 1.85,
+   "median_pct": 1.46,
+   "t": 2.14,
+   "wins": 13,
+   "worst_pct": -3.67,
+   "worst_review": "2022-12",
+   "best_pct": 10.64,
+   "best_review": "2025-06"
+  },
+  "past_minus_index": {
+   "reviews": 18,
+   "mean_pct": 2.56,
+   "median_pct": 1.53,
+   "t": 1.14,
+   "wins": 11,
+   "worst_pct": -13.74,
+   "worst_review": "2019-06",
+   "best_pct": 19.4,
+   "best_review": "2021-06"
+  },
+  "all": {
+   "reviews": 18,
+   "mean_pct": 4.41,
+   "median_pct": 6.51,
+   "t": 1.76,
+   "wins": 12,
+   "worst_pct": -15.14,
+   "worst_review": "2026-06",
+   "best_pct": 20.55,
+   "best_review": "2021-06"
+  },
+  "past_pause_rule": {
+   "paused": {
+    "2020-06": 8.25,
+    "2020-12": 19.17,
+    "2023-12": 1.04
+   },
+   "traded": {
+    "reviews": 15,
+    "mean_pct": 3.39,
+    "median_pct": 4.98,
+    "t": 1.2,
+    "wins": 9,
+    "worst_pct": -15.14,
+    "worst_review": "2026-06",
+    "best_pct": 20.55,
+    "best_review": "2021-06"
+   }
+  }
+ },
+ "cost_sensitivity_past": [
+  {
+   "cost": "왕복 0.23% 고정",
+   "mean_pct": 4.41,
+   "t": 1.76
+  },
+  {
+   "cost": "왕복 0.23% + 체결 손실 한쪽 0.1%",
+   "mean_pct": 4.21,
+   "t": 1.68
+  },
+  {
+   "cost": "왕복 0.23% + 체결 손실 한쪽 0.3%",
+   "mean_pct": 3.81,
+   "t": 1.52
+  },
+  {
+   "cost": "그해 거래세 + 수수료",
+   "mean_pct": 4.38,
+   "t": 1.74
+  },
+  {
+   "cost": "그해 거래세 + 수수료 + 체결 손실 한쪽 0.1%",
+   "mean_pct": 4.18,
+   "t": 1.66
+  }
+ ],
+ "timing_past": [
+  {
+   "timing": "기본: 발표 다음 날 시가 매수, 만기일 종가 매도",
+   "mean_pct": 4.41,
+   "t": 1.76,
+   "wins": 12,
+   "worst_pct": -15.14
+  },
+  {
+   "timing": "매수를 발표 다음 날 종가로",
+   "mean_pct": 3.35,
+   "t": 1.37,
+   "wins": 11,
+   "worst_pct": -14.97
+  },
+  {
+   "timing": "매수를 발표 이틀 뒤 시가로",
+   "mean_pct": 2.96,
+   "t": 1.21,
+   "wins": 11,
+   "worst_pct": -15.53
+  },
+  {
+   "timing": "매도를 만기일 하루 전 종가로",
+   "mean_pct": 4.14,
+   "t": 1.81,
+   "wins": 13,
+   "worst_pct": -16.3
+  },
+  {
+   "timing": "매도를 만기일 다음 날 시가로",
+   "mean_pct": 4.32,
+   "t": 1.8,
+   "wins": 12,
+   "worst_pct": -12.03
+  },
+  {
+   "timing": "매도를 만기일 5거래일 뒤 종가로",
+   "mean_pct": 2.2,
+   "t": 0.75,
+   "wins": 10,
+   "worst_pct": -16.43
+  }
+ ],
+ "reviews": [
+  {
+   "review": "2015-06",
+   "buy_day": "2015-05-28",
+   "sell_day": "2015-06-11",
+   "stocks": 13,
+   "winning_stocks": 10,
+   "return_pct": 8.95,
+   "index_pct": -3.37,
+   "after_rule": false
+  },
+  {
+   "review": "2016-06",
+   "buy_day": "2016-05-26",
+   "sell_day": "2016-06-09",
+   "stocks": 11,
+   "winning_stocks": 7,
+   "return_pct": 8.67,
+   "index_pct": 3.57,
+   "after_rule": false
+  },
+  {
+   "review": "2017-06",
+   "buy_day": "2017-05-18",
+   "sell_day": "2017-06-08",
+   "stocks": 10,
+   "winning_stocks": 7,
+   "return_pct": 4.98,
+   "index_pct": 3.34,
+   "after_rule": false
+  },
+  {
+   "review": "2018-06",
+   "buy_day": "2018-05-25",
+   "sell_day": "2018-06-14",
+   "stocks": 3,
+   "winning_stocks": 0,
+   "return_pct": -3.06,
+   "index_pct": -1.49,
+   "after_rule": false
+  },
+  {
+   "review": "2019-06",
+   "buy_day": "2019-05-22",
+   "sell_day": "2019-06-13",
+   "stocks": 4,
+   "winning_stocks": 0,
+   "return_pct": -12.2,
+   "index_pct": 1.54,
+   "after_rule": false
+  },
+  {
+   "review": "2020-06",
+   "buy_day": "2020-05-28",
+   "sell_day": "2020-06-11",
+   "stocks": 11,
+   "winning_stocks": 10,
+   "return_pct": 8.25,
+   "index_pct": 6.83,
+   "after_rule": false
+  },
+  {
+   "review": "2020-12",
+   "buy_day": "2020-11-26",
+   "sell_day": "2020-12-10",
+   "stocks": 9,
+   "winning_stocks": 7,
+   "return_pct": 19.17,
+   "index_pct": 5.94,
+   "after_rule": false
+  },
+  {
+   "review": "2021-06",
+   "buy_day": "2021-05-26",
+   "sell_day": "2021-06-10",
+   "stocks": 5,
+   "winning_stocks": 1,
+   "return_pct": 20.55,
+   "index_pct": 1.15,
+   "after_rule": false
+  },
+  {
+   "review": "2021-12",
+   "buy_day": "2021-11-25",
+   "sell_day": "2021-12-09",
+   "stocks": 5,
+   "winning_stocks": 0,
+   "return_pct": -6.1,
+   "index_pct": 1.38,
+   "after_rule": false
+  },
+  {
+   "review": "2022-06",
+   "buy_day": "2022-05-25",
+   "sell_day": "2022-06-09",
+   "stocks": 7,
+   "winning_stocks": 1,
+   "return_pct": -7.53,
+   "index_pct": 0.08,
+   "after_rule": false
+  },
+  {
+   "review": "2022-12",
+   "buy_day": "2022-11-17",
+   "sell_day": "2022-12-08",
+   "stocks": 1,
+   "winning_stocks": 0,
+   "return_pct": -3.05,
+   "index_pct": -3.67,
+   "after_rule": false
+  },
+  {
+   "review": "2023-06",
+   "buy_day": "2023-05-19",
+   "sell_day": "2023-06-08",
+   "stocks": 2,
+   "winning_stocks": 2,
+   "return_pct": 11.15,
+   "index_pct": 3.03,
+   "after_rule": false
+  },
+  {
+   "review": "2023-12",
+   "buy_day": "2023-11-24",
+   "sell_day": "2023-12-14",
+   "stocks": 7,
+   "winning_stocks": 5,
+   "return_pct": 1.04,
+   "index_pct": 1.21,
+   "after_rule": false
+  },
+  {
+   "review": "2024-06",
+   "buy_day": "2024-05-27",
+   "sell_day": "2024-06-13",
+   "stocks": 6,
+   "winning_stocks": 5,
+   "return_pct": 16.74,
+   "index_pct": 2.12,
+   "after_rule": false
+  },
+  {
+   "review": "2024-12",
+   "buy_day": "2024-11-22",
+   "sell_day": "2024-12-12",
+   "stocks": 4,
+   "winning_stocks": 3,
+   "return_pct": 2.26,
+   "index_pct": -0.65,
+   "after_rule": false
+  },
+  {
+   "review": "2025-06",
+   "buy_day": "2025-05-28",
+   "sell_day": "2025-06-12",
+   "stocks": 8,
+   "winning_stocks": 8,
+   "return_pct": 8.04,
+   "index_pct": 10.64,
+   "after_rule": false
+  },
+  {
+   "review": "2025-12",
+   "buy_day": "2025-11-19",
+   "sell_day": "2025-12-11",
+   "stocks": 7,
+   "winning_stocks": 6,
+   "return_pct": 16.64,
+   "index_pct": 4.02,
+   "after_rule": false
+  },
+  {
+   "review": "2026-06",
+   "buy_day": "2026-05-26",
+   "sell_day": "2026-06-11",
+   "stocks": 4,
+   "winning_stocks": 0,
+   "return_pct": -15.14,
+   "index_pct": -2.43,
+   "after_rule": false
+  }
+ ]
+}
