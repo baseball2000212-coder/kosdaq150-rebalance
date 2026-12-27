@@ -1,7 +1,8 @@
-"""회차별 수익률 막대그림과 한 회차의 일별 수익률 그림을 그린다.
+"""회차별 수익률, 한 회차의 일별 수익률, 한 회차의 종목별 수익률 그림을 그린다.
 
   python plot_reviews.py reviews --out figures/review_returns.png
   python plot_reviews.py path --path results/path_2026-12.csv --out figures/path_2026-12.png
+  python plot_reviews.py stocks --path results/stocks_2026-12.csv --out figures/stocks_2026-12.png
 """
 from __future__ import annotations
 
@@ -78,16 +79,49 @@ def draw_path(path: Path, out: Path) -> None:
     save(fig, out)
 
 
+def draw_stocks(path: Path, summary: dict, out: Path) -> None:
+    table = pd.read_csv(path).iloc[::-1]
+    review = path.stem[-7:]
+    index_pct = next(r["index_pct"] for r in summary["reviews"] if r["review"] == review)
+    fig, ax = plt.subplots(figsize=(10.5, 5.8))
+    ax.barh(table["name"], table["return_pct"], height=0.62, color=ORANGE)
+    for row, value in enumerate(table["return_pct"]):
+        ax.annotate(f"{value:+.1f}", (value, row), xytext=(4 if value >= 0 else -4, 0),
+                    textcoords="offset points", ha="left" if value >= 0 else "right", va="center",
+                    fontsize=9.5, color=INK, zorder=5,
+                    bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.8})
+    for side in ("top", "right", "left", "bottom"):
+        ax.spines[side].set_visible(False)
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.axvline(0, color=SUB, linewidth=0.8)
+    ax.axvline(index_pct, color=SUB, linewidth=1.2, linestyle=(0, (4, 3)))
+    ax.annotate(f"KODEX 코스닥150 {index_pct:+.1f}%", (index_pct, 1), xycoords=("data", "axes fraction"),
+                xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=9, color=SUB)
+    ax.tick_params(axis="x", colors=SUB, length=0, labelsize=9)
+    ax.tick_params(axis="y", colors=INK, length=0, labelsize=10)
+    ax.xaxis.set_major_formatter(lambda v, _: f"{v:+.0f}" if v else "0")
+    ax.margins(x=0.08, y=0.02)
+    ax.set_xlabel("수익률 (%)", color=SUB)
+    fig.suptitle(f"{review} 회차 종목별 수익률 (왕복 비용 {summary['cost_round_trip_pct']}% 제외)",
+                 x=0.012, ha="left", fontsize=13.5, color=INK)
+    fig.tight_layout()
+    save(fig, out)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    parser.add_argument("what", choices=("reviews", "path"))
+    parser.add_argument("what", choices=("reviews", "path", "stocks"))
     parser.add_argument("--summary", default="results/summary.json")
-    parser.add_argument("--path", help="date, basket_pct, index_etf_pct 열이 있는 CSV")
+    parser.add_argument("--path", help="path, stocks 그림에 쓸 results 폴더의 CSV")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     plt.rcParams.update({"font.family": "Malgun Gothic", "axes.unicode_minus": False})
+    summary = json.loads(Path(args.summary).read_text(encoding="utf-8"))
     if args.what == "reviews":
-        draw_reviews(json.loads(Path(args.summary).read_text(encoding="utf-8")), Path(args.out))
+        draw_reviews(summary, Path(args.out))
+    elif args.what == "stocks":
+        draw_stocks(Path(args.path), summary, Path(args.out))
     else:
         draw_path(Path(args.path), Path(args.out))
 

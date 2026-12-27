@@ -1,6 +1,6 @@
 """편입 매매를 계산해 연도별 표(yearly.csv)와 요약(summary.json)을 쓴다.
 
-종목별 거래 목록은 화면에도 파일에도 쓰지 않는다.
+--stocks 2026-12 처럼 회차를 주면 그 회차의 종목별 수익률도 stocks_2026-12.csv 로 쓴다. 가격은 쓰지 않는다.
 """
 from __future__ import annotations
 
@@ -44,6 +44,14 @@ def yearly_table(reviews: pd.DataFrame) -> pd.DataFrame:
             "december_index_pct": december.get("index_pct"),
         })
     return pd.DataFrame(rows).round(2)
+
+
+def stock_table(trades: pd.DataFrame, changes: pd.DataFrame, review: str) -> pd.DataFrame:
+    """한 회차의 종목별 수익률(비용 제외), 높은 순서. 편입 목록에 name 열이 있어야 한다."""
+    names = changes[changes["review"] == review].set_index("code")["name"]
+    table = trades.loc[trades["review"] == review, ["code", "return_pct"]].copy()
+    table.insert(1, "name", table["code"].map(names))
+    return table.sort_values("return_pct", ascending=False).round(2)
 
 
 def cost_table(changes, opens, closes, calendar, benchmark, past, min_history) -> list[dict]:
@@ -136,6 +144,7 @@ def main() -> None:
     parser.add_argument("--rule-date", default="2026-11-15", help="규칙을 고정한 날")
     parser.add_argument("--min-history", type=int, default=rb.MIN_HISTORY,
                         help="발표일 며칠 전 종가가 있어야 하는가(0이면 검사 안 함)")
+    parser.add_argument("--stocks", help="종목별 수익률을 쓸 회차 (예: 2026-12)")
     parser.add_argument("--out", default="results", help="결과 폴더")
     args = parser.parse_args()
 
@@ -180,6 +189,9 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     yearly = yearly_table(reviews)
     yearly.to_csv(out / "yearly.csv", index=False, encoding="utf-8-sig")
+    if args.stocks:
+        stock_table(trades, changes, args.stocks).to_csv(
+            out / f"stocks_{args.stocks}.csv", index=False, encoding="utf-8-sig")
     text = json.dumps(summary, ensure_ascii=False, indent=1)
     (out / "summary.json").write_text(text + "\n", encoding="utf-8")
 

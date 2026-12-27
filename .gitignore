@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+data/
+work/
+*.parquet
+*.pkl
+*.npz
+.env
+calendar.csv
+spx*.csv
+vix*.csv
+trades*.csv
+prices*.csv
+changes*.csv

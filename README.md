@@ -40,6 +40,23 @@
 
 규칙을 확정한 뒤 처음 나온 회차입니다. 2026-11-19 시가에 16종목을 매수해 12-10 종가에 매도했을 때 +30.78%(왕복 비용 0.23% 제외)였고, 16종목 중 15종목이 올랐습니다. 같은 구간 지수 ETF는 +8.13%입니다. 일봉으로 계산한 값이며 계좌 체결 결과는 아닙니다. 일별 값은 [results/path_2026-12.csv](results/path_2026-12.csv)에 있습니다.
 
+### 종목별 수익률
+
+![2026-12 회차 종목별 수익률](figures/stocks_2026-12.png)
+
+단위 %, 왕복 비용 0.23% 제외, 같은 기간 지수 수익률 +8.13
+
+| 종목 | 수익률 | 종목 | 수익률 |
+|---|---|---|---|
+| 큐리언트 | +71.55 | 리브스메드 | +33.38 |
+| 알지노믹스 | +55.46 | 대한광통신 | +25.83 |
+| 제이에스링크 | +51.83 | GST | +17.47 |
+| 스피어 | +48.00 | 이엔에프테크놀로지 | +13.58 |
+| 에이프릴바이오 | +45.45 | 에스에이엠티 | +8.57 |
+| 씨어스 | +41.37 | 동국제약 | +8.02 |
+| 아주IB투자 | +36.57 | 티엘비 | +6.29 |
+| 씨엠티엑스 | +36.12 | 샘씨엔에스 | −7.03 |
+
 ## 회차별 결과
 
 ![회차별 수익률](figures/review_returns.png)
@@ -117,6 +134,7 @@ index,review,announce_date,effective_date,action,code
 KOSDAQ150,2030-06,2030-05-21,2030-06-14,in,000000
 ```
 
+- `name` 열(종목 이름)은 `--stocks`로 종목별 수익률을 뽑을 때만 필요합니다.
 - `action`은 편입 `in`, 편출 `out`. 계산에는 `in`만 씁니다.
 - `effective_date`는 새 지수가 적용되는 첫날입니다. 매도일은 그 전 거래일로 계산합니다.
 
@@ -146,6 +164,10 @@ python plot_profit.py
 python plot_reviews.py reviews --out figures/review_returns.png
 python plot_reviews.py path --path results/path_2026-12.csv --out figures/path_2026-12.png
 
+# 한 회차의 종목별 수익률 → results/stocks_2026-12.csv
+python run_backtest.py --changes data/changes.csv --prices data/prices.csv --stocks 2026-12
+python plot_reviews.py stocks --path results/stocks_2026-12.csv --out figures/stocks_2026-12.png
+
 # 검사 (가짜 데이터, 인터넷 필요 없음)
 python -m unittest discover -s tests
 ```
@@ -162,7 +184,7 @@ python run_backtest.py --changes data/changes.csv --prices data/prices_kospi200.
 | `rebalance.py` | 매수일·매도일 찾기, 비용, 거래 만들기, 통계 |
 | `run_backtest.py` | 전체 계산, 연도별 표와 요약 저장 |
 | `plot_profit.py` | 누적 손익 그림 |
-| `plot_reviews.py` | 회차별 수익률, 한 회차의 일별 수익률 그림 |
+| `plot_reviews.py` | 회차별 수익률, 한 회차의 일별·종목별 수익률 그림 |
 | `fetch_prices.py` | 일봉 받기 |
 | `tests/` | 앞날 가격을 쓰지 않는지, 비용, 시가·종가 처리 검사 |
 | `results/` | 연도별 표와 요약 (코스피200은 `results/kospi200/`) |
