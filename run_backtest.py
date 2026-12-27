@@ -13,7 +13,7 @@ import pandas as pd
 
 import rebalance as rb
 
-BUDGET = 10_000_000         # 회차마다 넣는 금액(원). 누적 손익 표와 그림에만 쓴다
+BUDGET = 10_000_000         # 회차마다 넣는 금액(원). 누적 손익 그림에만 쓴다
 
 # 매수·매도 시점을 옮겨 보는 표: (이름, 매수, 매도)
 TIMINGS = [
@@ -27,20 +27,21 @@ TIMINGS = [
 
 
 def yearly_table(reviews: pd.DataFrame) -> pd.DataFrame:
-    """회차 표 → 연도별 표. 합계는 회차마다 같은 금액을 넣은 단순 합이다."""
+    """회차 표 → 연도별 표. 6월·12월 회차의 수익률과 같은 기간 지수 수익률."""
     rows = []
     for year, group in reviews.groupby(reviews.index.str[:4]):
-        by_month = group["return_pct"].groupby(group.index.str[5:]).sum()
+        by_month = group.set_index(group.index.str[5:])
+        june = by_month.loc["06"] if "06" in by_month.index else {}
+        december = by_month.loc["12"] if "12" in by_month.index else {}
         rows.append({
             "year": year,
             "reviews": len(group),
             "stocks": int(group["stocks"].sum()),
             "winning_stocks": int(group["winners"].sum()),
-            "june_pct": by_month.get("06"),
-            "december_pct": by_month.get("12"),
-            "sum_pct": group["return_pct"].sum(),
-            "index_sum_pct": group["index_pct"].sum(),
-            "profit_krw": round(group["return_pct"].sum() / 100 * BUDGET),
+            "june_pct": june.get("return_pct"),
+            "june_index_pct": june.get("index_pct"),
+            "december_pct": december.get("return_pct"),
+            "december_index_pct": december.get("index_pct"),
         })
     return pd.DataFrame(rows).round(2)
 

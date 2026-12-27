@@ -130,12 +130,14 @@ class TestTables(unittest.TestCase):
         expected = (closes.at[SELL, INDEX] / opens.at[BUY, INDEX] - 1) * 100
         self.assertAlmostEqual(table.at["2020-06", "index_pct"], expected)
 
-    def test_yearly_sum_and_profit(self):
-        reviews = pd.DataFrame({"stocks": [2, 3], "winners": [1, 3], "return_pct": [-1.0, 4.0],
-                                "index_pct": [0.5, 0.5]}, index=["2020-06", "2020-12"])
-        row = run_backtest.yearly_table(reviews).iloc[0]
-        self.assertEqual((row["june_pct"], row["december_pct"], row["sum_pct"]), (-1.0, 4.0, 3.0))
-        self.assertEqual(row["profit_krw"], 300_000)
+    def test_yearly_table_puts_index_next_to_each_review(self):
+        reviews = pd.DataFrame({"stocks": [2, 2, 3], "winners": [1, 1, 3], "return_pct": [2.0, -1.0, 4.0],
+                                "index_pct": [1.0, 0.5, -0.5]}, index=["2019-12", "2020-06", "2020-12"])
+        table = run_backtest.yearly_table(reviews).set_index("year")
+        columns = ["june_pct", "june_index_pct", "december_pct", "december_index_pct"]
+        self.assertEqual(table.loc["2020", columns].tolist(), [-1.0, 0.5, 4.0, -0.5])
+        self.assertTrue(pd.isna(table.at["2019", "june_pct"]))
+        self.assertEqual(table.at["2019", "december_index_pct"], 1.0)
 
     def test_weakest_run(self):
         returns = pd.Series([5.0, -1.0, -2.0, 6.0], index=list("abcd"))
